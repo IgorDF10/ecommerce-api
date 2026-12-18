@@ -51,22 +51,21 @@ public class Order {
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItem> items = new ArrayList<>();
 
-
     @Column(nullable = false, length = 20)
     @Enumerated(EnumType.STRING)
     private OrderStatus status = OrderStatus.PENDING;
-
-    
-    public void addOrderItem (OrderItem item){
-        items.add(item);
-        item.setOrder(this);
-    }
 
     @CurrentTimestamp(event = EventType.INSERT)
     private Instant createdAt;
 
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal total = BigDecimal.ZERO;
+
+
+    public void addOrderItem (OrderItem item){
+    items.add(item);
+    item.setOrder(this);
+    }
 
  
 }
